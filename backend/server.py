@@ -150,7 +150,7 @@ class WorkflowExecutor:
                 format_type = step.configuration.get("format", "paragraph")
                 
                 if format_type == "bullet_points":
-                    formatted_content = f"• {content.replace('. ', '.\n• ')}"
+                    formatted_content = "• " + content.replace('. ', '.\n• ')
                 elif format_type == "numbered_list":
                     sentences = content.split('. ')
                     formatted_content = '\n'.join([f"{i+1}. {sentence.strip()}" for i, sentence in enumerate(sentences) if sentence.strip()])
