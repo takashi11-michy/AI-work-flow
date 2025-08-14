@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Smart Livestock Tracker - Mbarara</title>
+	<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+	<header class="topbar">
+		<div class="brand">Smart Livestock Tracker</div>
+		<nav class="nav" id="nav">
+			<button id="nav-login">Login</button>
+			<button id="nav-dashboard" class="hidden">Dashboard</button>
+			<button id="nav-logout" class="hidden">Logout</button>
+		</nav>
+	</header>
+
+	<main id="app">
+		<section id="login-view" class="card">
+			<h2>Welcome</h2>
+			<p>Monitor livestock health in Mbarara with wearable IoT devices.</p>
+			<form id="login-form">
+				<label>Email <input type="email" id="email" required /></label>
+				<label>Password <input type="password" id="password" required /></label>
+				<button type="submit">Login</button>
+				<p id="login-error" class="error"></p>
+			</form>
+			<p class="small">If no user exists, register the first admin below.</p>
+			<form id="register-form">
+				<label>Name <input type="text" id="reg-name" required /></label>
+				<label>Email <input type="email" id="reg-email" required /></label>
+				<label>Password <input type="password" id="reg-password" required /></label>
+				<button type="submit">Register First Admin</button>
+				<p id="register-error" class="error"></p>
+			</form>
+		</section>
+
+		<section id="dashboard-view" class="hidden">
+			<div class="grid">
+				<div class="card">
+					<h3>Animals</h3>
+					<div id="animals-list"></div>
+					<form id="animal-form" class="inline-form">
+						<input placeholder="Tag ID" id="animal-tag" required />
+						<input placeholder="Name" id="animal-name" />
+						<select id="animal-species">
+							<option value="cattle">Cattle</option>
+							<option value="goat">Goat</option>
+							<option value="sheep">Sheep</option>
+							<option value="pig">Pig</option>
+							<option value="chicken">Chicken</option>
+						</select>
+						<button type="submit">Add</button>
+					</form>
+				</div>
+				<div class="card">
+					<h3>Devices</h3>
+					<div id="devices-list"></div>
+					<form id="device-form" class="inline-form">
+						<input placeholder="Device ID" id="device-id" required />
+						<button type="submit">Register</button>
+						<p id="device-api-key" class="small"></p>
+					</form>
+				</div>
+				<div class="card">
+					<h3>Latest Readings</h3>
+					<div id="readings-list"></div>
+				</div>
+				<div class="card">
+					<h3>Alerts</h3>
+					<div id="alerts-list"></div>
+				</div>
+			</div>
+			<div class="toolbar">
+				<a href="/api/reports/readings.csv" target="_blank">Export CSV</a>
+				<a href="/api/reports/summary.pdf" target="_blank">Download PDF Summary</a>
+			</div>
+		</section>
+	</main>
+
+	<footer class="footer">© 2025 Smart Livestock Tracker - Mbarara</footer>
+	<script src="/app.js" type="module"></script>
+</body>
+</html>
